@@ -22,7 +22,7 @@ class RunInTerminalAction : AnAction(), ActionPromoter {
         val disablePlugin = { e.presentation.isEnabledAndVisible = false }
         if (!SystemInfo.isMac) return disablePlugin()
         val editor: Editor = e.getData(CommonDataKeys.EDITOR) ?: return disablePlugin()
-        when (editor.virtualFile.extension) {
+        when (editor.virtualFile?.extension) {
             "sh" -> return
             "md" -> Unit
             else -> return disablePlugin()
